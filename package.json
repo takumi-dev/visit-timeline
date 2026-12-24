@@ -1,0 +1,46 @@
+{
+  "name": "visit-timeline",
+  "version": "0.1.0",
+  "description": "Render accessible visit timelines with gaps, open visits and suspected missing exits in any DOM app.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/takumi-dev/visit-timeline.git"
+  },
+  "keywords": [
+    "typescript",
+    "timeline",
+    "visualization",
+    "web-components"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.ja.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node tool/demo.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "check:examples": "node tool/extract-examples.mjs && tsc --strict --module nodenext --target es2020 --noEmit --rootDir . example/*.ts .sample/docs.ts",
+    "example": "tsc --rootDir example --strict --module nodenext --target es2020 --outDir .sample example/*.ts && node .sample/main.js && node .sample/custom.js"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "homepage": "https://takumi-dev.github.io/visit-timeline/",
+  "bugs": {
+    "url": "https://github.com/takumi-dev/visit-timeline/issues"
+  }
+}
