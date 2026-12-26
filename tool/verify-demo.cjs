@@ -9,7 +9,7 @@ const { pathToFileURL } = require('node:url');
     });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(pathToFileURL('docs/index.html').href);
+    await page.goto(pathToFileURL('docs/index.html').href + '?lang=en');
     await page.locator('#big:not(:empty)').waitFor();
     const code = page.locator('#code'),
       initial = await code.inputValue();

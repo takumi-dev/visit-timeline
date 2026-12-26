@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Visit Timeline — Interactive example</title>
+<title data-ja="Visit Timeline · 滞在時間と退場記録の表示">Visit Timeline — Interactive example</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#162c30;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--accent:#155989}
 main{max-width:1060px;margin:auto;padding:26px clamp(16px,4vw,44px) 30px}
@@ -23,16 +23,40 @@ button:hover,summary:hover{color:var(--accent)}:focus-visible{outline:3px solid 
 textarea,pre{border:0;border-radius:9px;background:#112a2e;color:#e1f4e9;padding:16px;width:100%;font:13px/1.65 ui-monospace,monospace;white-space:pre;overflow:auto;max-height:360px}
 #copy{background:var(--accent);color:white;border:0;margin-top:10px}footer{margin-top:24px}
 @media(max-width:690px){article{grid-template-columns:1fr}h1{margin-top:20px}main{padding-top:16px}label{margin-top:14px}}
+
+html:lang(ja) h1{line-height:1.35;letter-spacing:0;word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere}
+#language{font:600 14px/1.6 system-ui;color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#try{display:block;width:fit-content;max-width:100%;margin:0 0 18px;padding:10px 18px;background:var(--accent,#164b67);border:0;border-radius:9px;color:white;font:600 15px/1.5 system-ui;cursor:pointer}
+#try:hover{filter:brightness(1.15)}
+header{flex-wrap:wrap;gap:10px}
+p.purpose{max-width:48em;line-height:1.65;margin:0 0 1em}h2.use-case{font-size:1.06rem;line-height:1.5;letter-spacing:normal;text-transform:none;margin:0 0 .35em;text-wrap:pretty}h2.use-case+p{margin-top:0;line-height:1.6}
 </style></head>
 <body><main>
-<header><strong><span class="logo" aria-hidden="true"></span>Visit Timeline</strong><a href="https://github.com/takumi-dev/visit-timeline">GitHub ↗</a></header>
-<h1>Where did the afternoon go?</h1><p>Move the clock and lunch sliders. Closed stays show measured spans. The striped bar marks a missing exit and should be treated as unresolved.</p>
-<article><section><div class="row"><h2>Inputs</h2><button id="reset">Reset</button></div><form><label for="x"><span class="row">Lunch break · minutes<output id="vx"></output></span></label><input aria-label="Lunch break · minutes" type="range" min="10" max="100" value="45" step="5" id="x"><label for="y"><span class="row">Current hour<output id="vy"></output></span></label><input aria-label="Current hour" type="range" min="14" max="18" value="17" step="1" id="y"><label for="z"><span class="row">Noa’s last entry · hour<output id="vz"></output></span></label><input aria-label="Noa’s last entry · hour" type="range" min="10" max="14" value="12" step="1" id="z"></form></section>
+<header><strong><span class="logo" aria-hidden="true"></span>Visit Timeline</strong><a href="https://github.com/takumi-dev/visit-timeline">GitHub ↗</a><a id="language" href="?lang=ja" lang="ja">日本語</a></header>
+<h1 data-ja="滞在時間を時系列で表示する">Display visit timelines</h1>
+<p class="purpose" data-ja="入退場の記録を人ごとに横棒で表示します。滞在していた時間と中抜けの時間を見比べ、退場時刻が分からない区間も区別できます。">Show each person’s visits on a time axis. Distinguish breaks, ongoing visits and missing exits.</p>
+<h2 class="use-case" data-ja="使用例　昼休みにオフィスを離れた時間を確認する">Example · Review a lunch break in a workplace access log</h2>
+<p data-ja="Miraの昼休みを長くすると、午後の入場時刻が変わります。Noaの斜線部分は退場記録がないため、滞在時間が確定していない区間です。">Move the clock and lunch sliders. Closed stays show measured spans. The striped bar marks a missing exit and should be treated as unresolved.</p>
+<button type="button" id="try" data-ja="昼休み45分と90分を比較">Compare 45 and 90 minute breaks</button>
+<article><section><div class="row"><h2 data-ja="条件を設定">Inputs</h2><button id="reset" data-ja="初期値に戻す">Reset</button></div><form><label for="x"><span class="row"><span data-ja="昼休み（分）">Lunch break · minutes</span><output id="vx"></output></span></label><input aria-label="Lunch break · minutes" data-aria-ja="昼休み（分）" type="range" min="10" max="100" value="45" step="5" id="x"><label for="y"><span class="row"><span data-ja="現在時刻（時）">Current hour</span><output id="vy"></output></span></label><input aria-label="Current hour" data-aria-ja="現在時刻（時）" type="range" min="14" max="18" value="17" step="1" id="y"><label for="z"><span class="row"><span data-ja="Noaの最終入場（時）">Noa’s last entry · hour</span><output id="vz"></output></span></label><input aria-label="Noa’s last entry · hour" data-aria-ja="Noaの最終入場（時）" type="range" min="10" max="14" value="12" step="1" id="z"></form></section>
 <section aria-live="polite"><div class="kicker" id="unit"></div><div id="big"></div><div id="detail"></div><div id="bars"></div><div id="timeline"></div><p class="note" id="note"></p></section></article>
-<details><summary>Use this configuration in TypeScript</summary><div class="row"><small>Updates as you change the inputs</small><button id="copy">Copy code</button></div><textarea id="code" aria-label="TypeScript example" readonly rows="11"></textarea></details>
-<details><summary>Inspect the result</summary><pre id="json"></pre></details>
-<footer><span>MIT · Runs locally · Synthetic data</span><span lang="ja">入退場と中抜け、未退場、記録漏れをタイムラインで表示します。</span></footer>
-</main><script>
+<details><summary data-ja="この条件でTypeScriptコードを見る">Use this configuration in TypeScript</summary><div class="row"><small data-ja="設定に合わせてコードが変わります">Updates as you change the inputs</small><button id="copy" data-ja="コードをコピー">Copy code</button></div><textarea id="code" aria-label="TypeScript example" data-aria-ja="TypeScriptの使用例" readonly rows="11"></textarea></details>
+<details><summary data-ja="判定結果をJSONで見る">Inspect the result</summary><pre id="json"></pre></details>
+<footer><span data-ja="MIT · 架空のデータを端末内で処理">MIT · Runs locally · Synthetic data</span><span lang="ja">入退場と中抜け、未退場、記録漏れをタイムラインで表示します。</span></footer>
+</main>
+<script>
+// URLで指定した言語を優先し、指定がなければブラウザの言語に合わせます。
+const japanese=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').startsWith('ja');
+const localize=(en,ja)=>japanese?ja:en;
+if(japanese){
+ document.documentElement.lang='ja';
+ for(const node of document.querySelectorAll('[data-ja]'))node.textContent=node.dataset.ja;
+ for(const node of document.querySelectorAll('[data-aria-ja]'))node.setAttribute('aria-label',node.dataset.ariaJa);
+ const link=document.getElementById('language');
+ link.href='?lang=en';link.lang='en';link.textContent='English';
+}
+document.getElementById('try').onclick=()=>{const input=$('x');input.value=input.value==='90'?'45':'90';refresh()};
+</script><script>
 'use strict';
 function integer(n, name, min = 0, max = Number.MAX_SAFE_INTEGER) {
     if (!Number.isSafeInteger(n) || n < min || n > max)
@@ -200,7 +224,8 @@ function renderTimeline(root, visits, options) {
 
 const $=id=>document.getElementById(id)
 const fields=Array.from(document.querySelectorAll('input,select'))
-const raw="import { layoutVisits, renderTimeline } from 'visit-timeline';\n\n/*params*/\nconst hour = 3600000;\nconst visits = [\n  { person: 'Mira', start: 8 * hour, end: 12 * hour },\n  { person: 'Mira', start: 12 * hour + lunchMinutes * 60000, end: null },\n  {\n    person: 'Noa',\n    start: entryHour * hour,\n    end: null,\n    status: 'missing-exit' as const,\n  },\n];\nconst view = { start: 8 * hour, end: 18 * hour, asOf: currentHour * hour };\nconst result = layoutVisits(visits, view);\nif (typeof document !== 'undefined') {\n  const root = document.getElementById('timeline');\n  if (root) renderTimeline(root, visits, view);\n}\nconsole.log(result);\n"
+const raw="import { layoutVisits, renderTimeline } from 'visit-timeline';\n\n/*params*/\nconst hour = 3600000;\nconst visits = [\n  { person: 'Mira', start: 8 * hour, end: 12 * hour },\n  { person: 'Mira', start: 12 * hour + lunchMinutes * 60000, end: null },\n  {\n    person: 'Noa',\n    start: entryHour * hour,\n    end: null,\n    status: 'missing-exit' as const,\n  },\n];\nconst view = { start: 8 * hour, end: 18 * hour, asOf: currentHour * hour };\nconst result = layoutVisits(visits, view);\nif (typeof document !== 'undefined') {\n  const root = document.getElementById('timeline');\n  if (root) renderTimeline(root, visits, view);\n}\nconst breaks = result.flatMap(row => row.segments).filter(s => s.kind === 'gap');\nconsole.log(breaks.reduce((sum, s) => sum + s.end - s.start, 0) / 60000);\n"
+const timelineLabels={closed:'滞在',open:'在場中',gap:'離席','missing-exit':'退場記録なし'}
 function show(big,unit,detail,rows,note){
  $('big').textContent=big;$('unit').textContent=unit;$('detail').textContent=detail;$('note').textContent=note;$('bars').replaceChildren()
  for(const [label,value,percent] of rows){
@@ -216,7 +241,9 @@ async function refresh(){
  const [lunchMinutes,currentHour,entryHour]=values
  const keys=['lunchMinutes', 'currentHour', 'entryHour', 'profile']
  const params=fields.map((f,i)=>'const '+keys[i]+' = '+JSON.stringify(values[i])).join('\n')
- $('code').value=raw.replace('/*params*/',params);$('copy').textContent='Copy code'
+ const snippet=raw.replace('/*params*/',params)
+ $('code').value=japanese?snippet.replace('renderTimeline(root, visits, view)', 'renderTimeline(root, visits, { ...view, labels: '+JSON.stringify(timelineLabels)+' })'):snippet
+ $('copy').textContent=localize('Copy code','コードをコピー')
 
 const hour = 3600000;
 const visits = [
@@ -233,14 +260,17 @@ const view = { start: 8 * hour, end: 18 * hour, asOf: currentHour * hour };
 const result = layoutVisits(visits, view);
 if (typeof document !== 'undefined') {
   const root = document.getElementById('timeline');
-  if (root) renderTimeline(root, visits, view);
+  if (root) renderTimeline(root, visits, japanese
+    ? { ...view, labels: timelineLabels }
+    : view);
 }
+const breaks = result.flatMap(row => row.segments).filter(s => s.kind === 'gap');
 
  if(current!==tick)return
- show(result.length,'people','08:00 – 18:00 UTC',[],'Striped segments mark unverified time.');
+ show(result.length,localize('people','表示人数'),'08:00 – 18:00 UTC',[],localize('Striped segments mark unverified time.','斜線の区間は退場時刻が未確認です。'));
  $('json').textContent=JSON.stringify(result,null,2)
 }
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('copy').textContent='Copied'}catch{$('code').focus();$('code').select();$('copy').textContent='Selected · Ctrl/Cmd+C'}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('copy').textContent=localize('Copied','コピーしました')}catch{$('code').focus();$('code').select();$('copy').textContent=localize('Selected · Ctrl/Cmd+C','選択しました。Ctrl / ⌘ + C でコピー')}}
 $('reset').onclick=()=>{document.querySelector('form').reset();refresh()}
 for(const f of fields)f.oninput=refresh
 refresh()

@@ -22,4 +22,5 @@ if (typeof document !== 'undefined') {
   const root = document.getElementById('timeline');
   if (root) renderTimeline(root, visits, view);
 }
-console.log(result);
+const breaks = result.flatMap(row => row.segments).filter(s => s.kind === 'gap');
+console.log(breaks.reduce((sum, s) => sum + s.end - s.start, 0) / 60000);

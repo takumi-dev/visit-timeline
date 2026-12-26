@@ -8,8 +8,12 @@ const raw = source.replace(
 );
 const body = source
   .split('// end settings')[1]
-  .split('console.log(result)')[0]
-  .replaceAll(' as const', '');
+  .split('console.log(')[0]
+  .replaceAll(' as const', '')
+  // デモの言語に合わせて区間名と読み上げ用の文言を切り替えます。
+  .replace('renderTimeline(root, visits, view)', `renderTimeline(root, visits, japanese
+    ? { ...view, labels: timelineLabels }
+    : view)`);
 const content = frame
   .replace('@@library', () => lib)
   .replace('@@raw', () => JSON.stringify(raw))
